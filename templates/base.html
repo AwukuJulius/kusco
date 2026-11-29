@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090b12">
+    <title>{% block title %}TechStore — Gear for what’s next{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">T</span> tech<span>store</span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="{{ url_for('home') }}#shop">Shop</a><a href="{{ url_for('wishlist') }}">Saved</a><a href="{{ url_for('home') }}#why-us">Why us</a></nav>
+    <div class="header-actions">{% if is_admin %}<a class="account-link" href="{{ url_for('admin_dashboard') }}">Manage</a>{% endif %}{% if current_user %}<a class="account-link" href="{{ url_for('account') }}">Hi, {{ current_user.name.split(' ')[0] }}</a>{% else %}<a class="account-link" href="{{ url_for('login') }}">Sign in</a>{% endif %}<a class="bag-link" href="{{ url_for('cart') }}" aria-label="Shopping bag, {{ cart_count }} items"><span class="bag-icon">♧</span><span>Bag</span><span class="bag-count">{{ cart_count }}</span></a></div>
+</header>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+<main>{% block content %}{% endblock %}</main>
+<footer class="footer"><a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">T</span> tech<span>store</span></a><span>Good gear. Good energy. © 2026 TechStore</span><a href="{{ url_for('home') }}#shop">Back to shopping ↑</a></footer>
+</body>
+</html>

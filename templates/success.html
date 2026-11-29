@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Order confirmed — TechStore{% endblock %}
+{% block content %}
+<section class="success-page"><div class="success-mark">✓</div><div class="eyebrow muted">THAT’S A WRAP</div><h1>Good things<br>are <span>on the way.</span></h1><p>Your demo order is confirmed. Thanks for giving TechStore a try.</p><div class="order-number">DEMO ORDER <strong>{{ order_number }}</strong></div><div class="confirmation-total">Order total <strong>${{ '%.2f'|format(order.total) }}</strong> · {{ order.status }}</div>{% if current_user %}<a class="text-link" href="{{ url_for('account') }}">View your order history</a>{% endif %}<a class="button button-dark" href="{{ url_for('home') }}">Back to the good stuff <span>↗</span></a><div class="demo-note">This is a portfolio demo. No payment was collected and no shipment was created.</div></section>
+{% endblock %}

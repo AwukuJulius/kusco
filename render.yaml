@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: kuscotech
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /health
+    disk:
+      name: techstore-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/techstore.sqlite3
+      - key: ADMIN_EMAIL
+        sync: false
