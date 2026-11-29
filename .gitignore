@@ -1,0 +1,12 @@
+# Python and local development
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+
+# Local store database (production data belongs on the persistent volume)
+techstore.sqlite3
+techstore.sqlite3-*
+data/
